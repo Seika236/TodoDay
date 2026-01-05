@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-seashell-950: #0c0c0c;
+  --color-seashell-900: #121212;
+  --color-seashell-50: #f7f8f8;
+  --color-seashell-25: #ffffff;
+  --color-seashell-100: #f0f1f2;
+  --color-pink-400: #ff73fa;
+  --color-accent-blue: #5865f2;
+  --font-text: "Roboto Flex", sans-serif;
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("./fonts/RobotoFlex-Regular.woff2") format("woff2");
+}
+
+@theme {
+  --font-roboto: "roboto", sans-serif;
+}
+
+@layer components {
+  body {
+    overflow-x: clip;
+  }
+
+  h2 {
+    @apply text-lg md:text-xl md:text-2xl;
+  }
+}
+
+@layer components {
+  .main-page {
+    @apply text-seashell-950 bg-seashell-50 dark:bg-seashell-950 dark:text-seashell-25 font-normal h-screen w-screen;
+    align-items: center;
+    text-align: center;
+  }
+
+  .main-container {
+    @apply mx-auto px-5 max-w-7xl font-roboto;
+  }
+
+  .main-container__inner {
+    @apply flex mx-auto flex-col gap-y-5;
+  }
+
+  .toggle-bg:after {
+    content: "";
+    @apply absolute top-0.5 left-0.5 bg-white border border-gray-300 rounded-full h-5 w-5 transition shadow-sm;
+  }
+
+  .checkbox:checked + .toggle-bg:after {
+    transform: translateX(100%);
+    @apply border-white;
+  }
+
+  .checkbox:checked + .toggle-bg {
+    @apply bg-blue-600 border-blue-600;
+  }
+
+  .icon-size {
+    @apply w-5 md:w-6 lg:w-7 aspect-square;
+  }
+
+  .icon-size-small {
+    @apply w-3;
+  }
+
+  .is-active {
+    @apply bg-pink-400 hover:bg-pink-600 active:bg-pink-400;
+  }
+}
+
+@theme {
+  --animate-rotate: rotate 10s linear infinite;
+  @keyframes rotate {
+    0% {
+      transform: rotate(0deg) scale(10);
+    }
+    100% {
+      transform: rotate(-360deg) scale(10);
+    }
+  }
+}
+
+@theme {
+  --shadow-autocomplete: 0 0 0 30px #121212 inset !important;
+}
+
+@layer components {
+  .dark-autofill {
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    textarea:-webkit-autofill:hover,
+    textarea:-webkit-autofill:focus,
+    select:-webkit-autofill,
+    select:-webkit-autofill:hover,
+    select:-webkit-autofill:focus {
+      -webkit-text-fill-color: white;
+      transition:
+        background-color 0s 600000s,
+        color 0s 600000s !important;
+    }
+  }
+
+  .light-autofill {
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    textarea:-webkit-autofill:hover,
+    textarea:-webkit-autofill:focus,
+    select:-webkit-autofill,
+    select:-webkit-autofill:hover,
+    select:-webkit-autofill:focus {
+      transition:
+        background-color 0s 600000s,
+        color 0s 600000s !important;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.actionContainer:hover .actionButton {
+  @apply animate-none duration-500;
+}
+
+.actionButton {
+  @apply animate-bounce duration-500;
+}

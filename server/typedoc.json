@@ -1,0 +1,17 @@
+{
+  "entryPoints": [
+    "./src/controllers/authController.ts",
+    "./src/controllers/todoController.ts",
+    "./src/controllers/userController.ts",
+    "./src/DTO/TodoDTO.ts",
+    "./src/DTO/UserDTO.ts",
+    "./src/models/activateLinkModel.ts",
+    "./src/models/todoModel.ts",
+    "./src/models/tokenModel.ts",
+    "./src/models/userModel.ts",
+    "./src/routes"
+  ],
+  "out": "docs",
+  "excludePrivate": true,
+  "name": "TodoDay API"
+}
