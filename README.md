@@ -50,7 +50,7 @@
 
 ### 1. Клонирование репозитория и запуск приложения
 ```bash
-git clone [https://github.com/your-username/pomodoro-task-manager.git](https://github.com/your-username/pomodoro-task-manager.git)
+git clone https://github.com/Seika236/TodoDay.git
 # После перейдите к примеру для заполнения 
 # .production.env в файл server/.expemple.env
 Вариант А:  запуск через Docker (опционально)
